@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ancient Greek & Latin Poetry Flashcards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=GFS+Didot&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+ 
+    :root {
+      --aegean: #1B3A5C;
+      --wine-dark: #4A1942;
+      --bronze-gold: #C9A84C;
+      --sea-mist: #E8E4DC;
+      --deep-ink: #1A1A2E;
+      --parchment: #F5F3ED;
+    }
+ 
+    body {
+      font-family: 'EB Garamond', serif;
+      background: linear-gradient(135deg, var(--parchment) 0%, #EBE8DF 100%);
+      min-height: 100vh;
+      color: var(--deep-ink);
+      -webkit-font-smoothing: antialiased;
+      touch-action: pan-y;
+      overscroll-behavior: none;
+    }
+ 
+    .header {
+      background: linear-gradient(135deg, var(--aegean) 0%, var(--wine-dark) 100%);
+      color: var(--sea-mist);
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(27, 58, 92, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+ 
+    .wen-mark {
+      font-size: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+      font-family: 'Noto Serif SC', serif;
+    }
+ 
+    .header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.5px;
+    }
+ 
+    .header .subtitle {
+      font-size: 1rem;
+      opacity: 0.85;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+ 
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.5rem 1rem;
+      background: rgba(255, 255, 255, 0.7);
+      flex-wrap: wrap;
+    }
+ 
+    .btn {
+      padding: 0.7rem 1.5rem;
+      border: 2px solid var(--aegean);
+      background: white;
+      color: var(--aegean);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      letter-spacing: 0.3px;
+    }
+ 
+    .btn:hover {
+      background: var(--aegean);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(27, 58, 92, 0.3);
+    }
+ 
+    .btn.active {
+      background: var(--aegean);
+      color: white;
+    }
+ 
+    .card-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      perspective: 1000px;
+    }
+ 
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      position: relative;
+      border: 2px solid transparent;
+      touch-action: pan-y;
+    }
+ 
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      border-color: var(--bronze-gold);
+    }
+ 
+    .card.flipped .card-front {
+      display: none;
+    }
+ 
+    .card.flipped .card-back {
+      display: block;
+    }
+ 
+    .card-front, .card-back {
+      width: 100%;
+    }
+ 
+    .card-back {
+      display: none;
+    }
+ 
+    .original-text {
+      font-family: 'GFS Didot', 'EB Garamond', serif;
+      font-size: 1.5rem;
+      line-height: 1.8;
+      color: var(--deep-ink);
+      margin-bottom: 1.5rem;
+      white-space: pre-line;
+    }
+ 
+    .translation {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--aegean);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      white-space: pre-line;
+    }
+ 
+    .citation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--wine-dark);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.3px;
+    }
+ 
+    .commentary {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--deep-ink);
+      text-align: left;
+      padding: 1rem;
+      background: var(--parchment);
+      border-radius: 8px;
+      border-left: 3px solid var(--bronze-gold);
+    }
+ 
+    .tap-hint {
+      position: absolute;
+      bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--bronze-gold);
+      font-style: italic;
+      opacity: 0.7;
+    }
+ 
+    .progress {
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.1rem;
+      color: var(--aegean);
+      font-weight: 600;
+    }
+ 
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.5rem 1rem;
+    }
+ 
+    .status-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.3px;
+    }
+ 
+    .status-to-memorize {
+      background: #FFF3E0;
+      color: #E65100;
+      border: 1px solid #FFB74D;
+    }
+ 
+    .status-needs-review {
+      background: #E3F2FD;
+      color: #1565C0;
+      border: 1px solid #64B5F6;
+    }
+ 
+    .status-memorized {
+      background: #E8F5E9;
+      color: #2E7D32;
+      border: 1px solid #81C784;
+    }
+ 
+    .sidebar {
+      position: fixed;
+      right: -320px;
+      top: 0;
+      width: 320px;
+      height: 100vh;
+      background: white;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+      transition: right 0.3s ease;
+      z-index: 200;
+      overflow-y: auto;
+    }
+ 
+    .sidebar.open {
+      right: 0;
+    }
+ 
+    .sidebar-toggle {
+      position: fixed;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--aegean);
+      color: white;
+      border: none;
+      padding: 1rem 0.7rem;
+      border-radius: 8px 0 0 8px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 150;
+      box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.2);
+    }
+ 
+    .sidebar-header {
+      background: var(--aegean);
+      color: white;
+      padding: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+ 
+    .poem-list {
+      padding: 1rem;
+    }
+ 
+    .poem-item {
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+      background: var(--parchment);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-left: 3px solid transparent;
+    }
+ 
+    .poem-item:hover {
+      background: var(--sea-mist);
+      border-left-color: var(--bronze-gold);
+    }
+ 
+    .poem-item.current {
+      background: var(--sea-mist);
+      border-left-color: var(--aegean);
+      font-weight: 600;
+    }
+ 
+    .poem-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--deep-ink);
+      margin-bottom: 0.3rem;
+    }
+ 
+    .poem-author {
+      font-size: 0.85rem;
+      color: var(--aegean);
+      font-style: italic;
+    }
+ 
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 1.5rem;
+      }
+      
+      .card {
+        padding: 2rem 1.5rem;
+        min-height: 350px;
+      }
+      
+      .original-text {
+        font-size: 1.3rem;
+      }
+      
+      .translation {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="wen-mark">文</div>
+    <h1>Ancient Greek & Latin Poetry</h1>
+    <div class="subtitle">Memorization Flashcards</div>
+  </div>
+ 
+  <div class="controls">
+    <button class="btn" onclick="updateStatus('to_memorize')">To Memorize</button>
+    <button class="btn" onclick="updateStatus('needs_review')">Needs Review</button>
+    <button class="btn" onclick="updateStatus('memorized')">Memorized</button>
+  </div>
+ 
+  <div class="progress" id="progress"></div>
+ 
+  <div class="card-container">
+    <div class="card" id="card" onclick="flipCard()">
+      <div class="card-front">
+        <div class="status-badge" id="status-badge"></div>
+        <div class="original-text" id="original-text"></div>
+        <div class="tap-hint">Tap to reveal translation</div>
+      </div>
+      <div class="card-back">
+        <div class="status-badge" id="status-badge-back"></div>
+        <div class="translation" id="translation"></div>
+        <div class="citation" id="citation"></div>
+        <div class="commentary" id="commentary"></div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="nav-buttons">
+    <button class="btn" onclick="previousPoem()">← Previous</button>
+    <button class="btn" onclick="nextPoem()">Next →</button>
+  </div>
+ 
+  <button class="sidebar-toggle" onclick="toggleSidebar()">📚</button>
+ 
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">All Poems</div>
+    <div class="poem-list" id="poem-list"></div>
+  </div>
+ 
+  <script>
+    const poems = [
+      {
+        id: 1,
+        title: "Iliad VI.146–149",
+        author: "Homer",
+        originalText: `οἵη περ φύλλων γενεή, τοίη δὲ καὶ ἀνδρῶν.
+φύλλα τὰ μέν τ᾽ ἄνεμος χαμάδις χέει, ἄλλα δέ θ᾽ ὕλη
+τηλεθόωσα φύει, ἔαρος δ᾽ ἐπιγίγνεται ὥρη·
+ὣς ἀνδρῶν γενεὴ ἣ μὲν φύει ἣ δ᾽ ἀπολήγει.`,
+        translation: `Like the generations of leaves, so are the generations of men.
+The wind scatters some leaves on the ground, but the budding forest
+brings forth others when spring comes round.
+So one generation of men flourishes and another passes away.`,
+        citation: "Homer, Iliad VI.146–149 (c. 8th century BCE)",
+        commentary: "The most famous statement on human transience in ancient literature. Glaucus speaks these lines to Diomedes on the battlefield, just before they discover their grandfathers were guest-friends and exchange armor. The simile's power lies in its double movement: leaves fall and regrow, but the individual leaf never returns. Epic's typical grandeur meets lyric compression. This passage influenced Virgil, Dante, and countless later poets meditating on mortality."
+      },
+      {
+        id: 2,
+        title: "Iliad VI.441–465",
+        author: "Homer",
+        originalText: `ὣς εἰπὼν οὗ παιδὸς ὀρέξατο φαίδιμος Ἕκτωρ·
+ἂψ δ᾽ ὃ πάϊς πρὸς κόλπον ἐϋζώνοιο τιθήνης
+ἐκλίνθη ἰάχων πατρὸς φίλου ὄψιν ἀτυχθεὶς
+ταρβήσας χαλκόν τε ἰδὲ λόφον ἱππιοχαίτην,
+δεινὸν ἀπ᾽ ἀκροτάτης κόρυθος νεύοντα νοήσας.
+ἐκ δ᾽ ἐγέλασσε πατήρ τε φίλος καὶ πότνια μήτηρ·
+αὐτίκ᾽ ἀπὸ κρατὸς κόρυθ᾽ εἵλετο φαίδιμος Ἕκτωρ,
+καὶ τὴν μὲν κατέθηκεν ἐπὶ χθονὶ παμφανόωσαν·
+αὐτὰρ ὅ γ᾽ ὃν φίλον υἱὸν ἐπεὶ κύσε πῆλέ τε χερσὶν
+εἶπε δ᾽ ἐπευξάμενος Διΐ τ᾽ ἄλλοισίν τε θεοῖσι·
+Ζεῦ ἄλλοι τε θεοί, δότε δὴ καὶ τόνδε γενέσθαι
+παῖδ᾽ ἐμὸν ὡς καὶ ἐγώ περ ἀριπρεπέα Τρώεσσιν,
+ὧδε βίην τ᾽ ἀγαθόν, καὶ Ἰλίου ἶφι ἀνάσσειν·
+καί ποτέ τις εἴποι πατρός γ᾽ ὅδε πολλὸν ἀμείνων
+ἐκ πολέμου ἀνιόντα· φέροι δ᾽ ἔναρα βροτόεντα
+κτείνας δήϊον ἄνδρα, χαρείη δὲ φρένα μήτηρ.`,
+        translation: `So speaking, glorious Hector reached out for his son,
+but the child shrank back crying to the breast of his fair-girdled nurse,
+frightened at the sight of his dear father,
+terrified by the bronze and the horsehair crest
+that he saw nodding dreadfully from the helmet's top.
+Then his dear father laughed aloud, and his honored mother,
+and at once glorious Hector took the helmet from his head
+and laid it all-gleaming upon the ground.
+Then he kissed his dear son and dandled him in his arms,
+and spoke in prayer to Zeus and the other gods:
+"Zeus and you other gods, grant that this my son
+may become as I am, preeminent among the Trojans,
+as strong and brave, and rule mightily over Ilion.
+And may someone say of him as he returns from war,
+'He is far better than his father,'
+and may he bring back the bloody spoils of the enemy he has slain,
+and may his mother's heart rejoice."`,
+        citation: "Homer, Iliad VI.441–465 (c. 8th century BCE)",
+        commentary: "The most intimate domestic scene in the Iliad. Hector removes his helmet when his infant son Astyanax is frightened by the horsehair crest. The tenderness is devastating because we know Hector will die, Troy will fall, and Astyanax will be thrown from the walls. The prayer 'may he be better than his father' is heroic convention, but here it breaks the heart—Astyanax will have no future at all. This is epic's counterpoint to battlefield glory: the private world that war destroys. Note the material detail: the bronze, the nodding crest, the gleaming helmet on the ground."
+      },
+      {
+        id: 3,
+        title: "Odyssey V.475–493",
+        author: "Homer",
+        originalText: `ἔνθ᾽ Ὀδυσεὺς δύσετ᾽ ἄμφω,
+πτόρθων καὶ ἐλαίης· οὐ γὰρ δι᾽ αὐτάων
+αὐτμὴ διαιπετὲς ἀνέμου μένος ὑγροκελεύθου,
+οὐδέ μιν Ἠέλιος φαέθων ἀκτῖσιν ἔβαλλεν,
+οὐδ᾽ ὄμβρος διοιπετὲς ἵκετο· ὧδε πυκνοῖσι
+πεφύκεσαν ἀλλήλοισιν ἐπήτριμοι· ἔνθ᾽ Ὀδυσεὺς
+δύσεθ᾽· ὃ δ᾽ αὐτίκα χερσὶν εὐνὴν ποιήσατο πλατεῖαν·
+φύλλων γὰρ ἦν χύσις πολλή, ὅσον τ᾽ ἐνὶ δύο ἄνδρες
+εὕδοιεν τρεῖς τε τετράορ᾽ ἤματα χειμῶνος
+ὥρῃ, εἰ καὶ μάλα χαλεπὸν πνείοι Νότος Εὖρός τε.
+τὴν δ᾽ Ὀδυσεὺς γήθησεν ἰδών, κατὰ δ᾽ ἔλλεκτ᾽ ἐν μέσσῳ,
+ἀμφὶ δ᾽ ἄρ᾽ ἑζόμενος φύλλοισι καλύψατο· ὡς δ᾽ ὅτε τις δαλὸν
+ἐν νειῷ καλύψῃ μελαίνῃ ὑπὸ σποδῷ, ᾧ τε μὴ πάρα γείτονες ἄλλοι,
+σπέρμα πυρὸς σώζων, ἵνα μή ποθεν ἄλλοθεν ἅπτοι·
+ὣς Ὀδυσεὺς φύλλοισι καλύψατο.`,
+        translation: `There Odysseus crept beneath the two bushes,
+the olive and the wild olive; for through them
+the might of the wet winds could never blow,
+nor did the bright sun strike them with his rays,
+nor could the rain pass through them, so closely
+did they grow intertwined with one another. Beneath these Odysseus
+crept, and at once with his hands he heaped up a broad bed;
+for there was a fall of leaves, enough to shelter two or three men
+in winter time, even if it should prove very rough.
+And glad-hearted Odysseus saw it, and lay down in the midst,
+and heaped the fallen leaves over himself. As when a man hides
+a burning brand beneath the dark embers in an outlying farm,
+where no neighbors are near, saving the seed of fire
+so that he need not kindle it from another source,
+so Odysseus covered himself with leaves.`,
+        citation: "Homer, Odyssey V.475–493 (c. 8th century BCE)",
+        commentary: "After his shipwreck and desperate swim to Phaeacia, Odysseus is stripped of everything—ship, crew, possessions, even clothing. He crawls under olive bushes and makes a bed of leaves. The simile of the banked fire is crucial: Odysseus is the seed of something that will reignite. This is katabasis as shipwreck—descent to absolute zero, then gradual return. The physical precision (two or three men could shelter here) grounds the mythic in the bodily. Compare this to the hero's aristeia—same man, lowest point. The leaves both protect and entomb."
+      },
+      {
+        id: 4,
+        title: "Odyssey XXII.347–348",
+        author: "Homer",
+        originalText: `αὐτοδίδακτος δ᾽ εἰμί, θεὸς δέ μοι ἐν φρεσὶν οἴμας
+παντοίας ἐνέφυσεν.`,
+        translation: `I am self-taught, and a god has planted in my mind
+all manner of songs.`,
+        citation: "Homer, Odyssey XXII.347–348 (c. 8th century BCE)",
+        commentary: "The bard Phemius pleads for his life after Odysseus has slaughtered the suitors. His claim to be 'self-taught' (αὐτοδίδακτος) yet divinely inspired is the foundational paradox of Greek poetics—the poet is both maker and vessel. This could serve as epigraph for any memorization practice: the discipline is yours, the songs are given. Note the botanical metaphor: the god 'planted' (ἐνέφυσεν) the songs, they grew. Compare Hesiod's Muses 'breathing' divine voice into him. Two lines that contain an entire theory of poetry."
+      },
+      {
+        id: 5,
+        title: "Works and Days 202–212",
+        author: "Hesiod",
+        originalText: `νῦν δ᾽ αἶνον βασιλεῦσιν ἐρέω φρονέουσι καὶ αὐτοῖς.
+ὧδ᾽ ἴρηξ προσέειπεν ἀηδόνα ποικιλόδειρον
+ὕψι μάλ᾽ ἐν νεφέεσσι φέρων ὀνύχεσσι μεμαρπώς·
+ἡ δ᾽ ἐλεόν, γναμπτοῖσι πεπαρμένη ἀμφ᾽ ὀνύχεσσι,
+μύρετο· τὴν ὅ γ᾽ ἐπικρατέως πρὸς μῦθον ἔειπε·
+δαιμονίη, τί λέληκας; ἔχει νύ σε πολλὸν ἀρείων·
+τῇ δ᾽ εἶς ᾗ σ᾽ ἄν ἐγώ περ ἄγω καὶ ἀοιδὸν ἐοῦσαν·
+δεῖπνον δ᾽, αἴ κ᾽ ἐθέλω, ποιήσομαι ἠὲ μεθήσω.
+ἄφρων δ᾽ ὅς κ᾽ ἐθέλῃ πρὸς κρείσσονας ἀντιφερίζειν·
+νίκης τε στέρεται πρός τ᾽ αἴσχεσιν ἄλγεα πάσχει.`,
+        translation: `Now I will speak a fable to kings, even to those who understand.
+Thus spoke the hawk to the nightingale with the spangled neck,
+carrying her high up among the clouds, gripped in his talons;
+she, pierced through by the crooked claws,
+wept piteously; but he spoke to her masterfully:
+"Foolish one, why do you cry out? One far stronger holds you.
+You shall go wherever I take you, though you are a singer;
+and I will make you my dinner if I wish, or let you go.
+Witless is he who wishes to match himself against the stronger;
+he is deprived of victory and suffers pain besides his shame."`,
+        citation: "Hesiod, Works and Days 202–212 (c. 700 BCE)",
+        commentary: "The first European fable. The nightingale is a singer (ἀοιδόν)—this is a parable about poets and power. The hawk's logic is pure might-makes-right: you're mine because I'm stronger, and your song means nothing. Hesiod offers this as advice to 'kings who understand,' but the bitterness is palpable. This is the archaic Greek world: no romantic notion that poetry grants immunity from violence. Compare Phemius pleading for his life—the singer's helplessness is a recurring theme. The fable form (αἶνος) itself is indirect speech, safer than direct challenge."
+      },
+      {
+        id: 6,
+        title: "Fragment 31",
+        author: "Sappho",
+        originalText: `φαίνεταί μοι κῆνος ἴσος θέοισιν
+ἔμμεν᾽ ὤνηρ, ὄττις ἐνάντιός τοι
+ἰσδάνει καὶ πλάσιον ἆδυ φωνεί-
+    σας ὐπακούει
+ 
+καὶ γελαίσας ἰμέροεν, τό μ᾽ ἦ μὰν
+καρδίαν ἐν στήθεσιν ἐπτόαισεν·
+ὠς γὰρ ἔς σ᾽ ἴδω βρόχε᾽, ὤς με φώνη-
+    σ᾽ οὐδ᾽ ἒν ἔτ᾽ εἴκει,
+ 
+ἀλλὰ κὰμ μὲν γλῶσσα †ἔαγε†, λέπτον
+δ᾽ αὔτικα χρῷ πῦρ ὐπαδεδρόμηκεν,
+ὀππάτεσσι δ᾽ οὐδ᾽ ἒν ὄρημμ᾽, ἐπιρρόμ-
+    βεισι δ᾽ ἄκουαι,
+ 
+†έκαδε† μ᾽ ἴδρως ψῦχρος †κακχέεται†, τρόμος δὲ
+παῖσαν ἄγρει, χλωροτέρα δὲ ποίας
+ἔμμι, τεθνάκην δ᾽ ὀλίγω ᾽πιδεύης
+    φαίνομ᾽ ἔμ᾽ αὔτᾳ.`,
+        translation: `He seems to me equal to the gods,
+that man, whoever he is, who sits facing you
+and hears close by your sweet voice
+    and lovely laughter,
+ 
+which truly sets my heart trembling in my chest.
+For when I look at you even briefly,
+I can no longer speak,
+    
+but my tongue freezes, and instantly
+a subtle fire races under my skin,
+my eyes see nothing, my ears
+    roar,
+ 
+cold sweat pours down me, trembling
+seizes me all over, I am paler than grass,
+and I seem to myself little short
+    of dying.`,
+        citation: "Sappho, Fragment 31 (c. 6th century BCE)",
+        commentary: "The definitive ancient poem on erotic overwhelm. Sappho describes watching the woman she desires sit with a man, and the physical symptoms cascade: tongue-tied, fire under skin, blindness, deafness, cold sweat, trembling, pallor, near-death. Catullus translated it (Poem 51), and it has haunted love poetry ever since. The clinical precision of the symptoms paradoxically intensifies the emotional force. This is lyric as diagnostic record. The Aeolic dialect and stanza form (Sapphic stanza) became canonical for later Greek and Roman love poetry."
+      },
+      {
+        id: 7,
+        title: "Fragment 168B",
+        author: "Sappho",
+        originalText: `δέδυκε μὲν ἀ σελάννα
+καὶ Πληίαδες, μέσαι δὲ
+νύκτες, παρὰ δ᾽ ἔρχετ᾽ ὤρα,
+ἔγω δὲ μόνα κατεύδω.`,
+        translation: `The moon has set
+and the Pleiades; it is midnight,
+the time is passing,
+and I sleep alone.`,
+        citation: "Sappho, Fragment 168B (c. 6th century BCE)",
+        commentary: "Four lines, perfect compression. The astronomical markers (moon, Pleiades) fix the moment precisely—past midnight, deep night. 'The time is passing' (παρὰ δ᾽ ἔρχετ᾽ ὤρα) is ambiguous: the hour passes, or the season, or youth itself. The final word 'alone' (μόνα) carries the poem's weight. Compare Fragment 31's overwhelming presence—here, devastating absence. This is Sappho's other register: not erotic intensity but solitary vigil. The fragment was preserved by Hephaestion as an example of meter; out of context, it becomes a perfect lyric of loneliness."
+      },
+      {
+        id: 8,
+        title: "Fragment 5",
+        author: "Archilochus",
+        originalText: `ἀσπίδι μὲν Σαΐων τις ἀγάλλεται, ἣν παρὰ θάμνῳ
+ἔντος ἀμώμητον κάλλιπον οὐκ ἐθέλων·
+αὐτὸν δ᾽ ἐξεσάωσα. τί μοι μέλει ἀσπὶς ἐκείνη;
+ἐρρέτω· ἐξαῦτις κτήσομαι οὐ κακίω.`,
+        translation: `Some Saian exults in my shield, which I left
+beside a bush, a blameless piece of gear, unwillingly.
+But I saved myself. What do I care for that shield?
+To hell with it! I'll get another one no worse.`,
+        citation: "Archilochus, Fragment 5 (c. 7th century BCE)",
+        commentary: "Anti-heroic manifesto. The warrior-poet abandons his shield to save his life, then shrugs it off. For Homeric heroes, losing your shield is disgrace—Archilochus says he'll just buy another. This is the iambic voice: colloquial, defiant, puncturing epic pretension. The tone is remarkably modern: 'to hell with it' (ἐρρέτω). Archilochus was a mercenary, not an aristocratic hero; his poetry reflects a different social reality. Compare Tyrtaeus, who says the shield-abandoner should be shunned. Archilochus: survival matters, honor is negotiable."
+      },
+      {
+        id: 9,
+        title: "Agamemnon 1–21",
+        author: "Aeschylus",
+        originalText: `θεοὺς μὲν αἰτῶ τῶνδ᾽ ἀπαλλαγὴν πόνων
+φρουρᾶς ἐτείας μῆκος, ἣν κοιμώμενος
+στέγαις Ἀτρειδῶν ἄγκαθεν, κυνὸς δίκην,
+ἄστρων κάτοιδα νυκτέρων ὁμήγυριν,
+καὶ τοὺς φέροντας χεῖμα καὶ θέρος βροτοῖς
+λαμπροὺς δυνάστας, ἐμπρέποντας αἰθέρι
+ἀστέρας, ὅταν φθίνωσιν ἀντολάς τε τῶν.
+καὶ νῦν φυλάσσω λαμπάδος τὸ σύμβολον,
+αὐγὴν πυρὸς φέρουσαν ἐκ Τροίας φάτιν
+ἁλώσιμόν τε· ὧδε γὰρ κρατεῖ τὸ πρὸς
+γυναικὸς ἀνδρόβουλον ἐλπίζον κέαρ.
+εὖτ᾽ ἂν δὲ νυκτίπλαγκτον ἔνδροσόν τ᾽ ἔχω
+εὐνὴν ὀνείροις οὐκ ἐπισκοπουμένην
+ἐμήν· φόβος γὰρ ἀνθ᾽ ὕπνου παραστατεῖ,
+τὸ μὴ βεβαίως βλέφαρα συμβαλεῖν ὕπνῳ·
+ὅταν δ᾽ ἀείδειν ἢ μινύρεσθαι δοκῶ,
+ὕπνου τόδ᾽ ἀντίμολπον ἐντέμνων ἄκος,
+κλαίω τότ᾽ οἴκου τοῦδε συμφορὰν στένων
+οὐχ ὡς τὰ πρόσθ᾽ ἄριστα διαπονουμένου.`,
+        translation: `I ask the gods for release from these labors,
+this year-long watch I keep, lying
+on the Atreidae's roof, propped on my elbows like a dog,
+observing the gathering of night's stars,
+and those bright potentates who bring
+winter and summer to mortals,
+the constellations shining in the sky,
+as they wane and rise again.
+And now I watch for the signal torch,
+the gleam of fire bringing word from Troy
+of its capture. Thus commands
+the hopeful man-counseling heart of a woman.
+And when I have my bed, night-wandering and dew-soaked,
+unvisited by dreams—
+for fear stands beside me instead of sleep,
+so that I cannot firmly close my eyelids in slumber—
+and when I think to sing or hum,
+cutting in this remedy of song for sleep,
+then I weep, lamenting the misfortune of this house,
+which is no longer managed as excellently as before.`,
+        citation: "Aeschylus, Agamemnon 1–21 (458 BCE)",
+        commentary: "The watchman's monologue opens the Oresteia—and European tragedy. A year on the roof, watching for the beacon that will signal Troy's fall. The tone is colloquial, weary, dog-like—but the imagery (stars, constellations, fire-signal) is cosmic. 'The man-counseling heart of a woman' (ἀνδρόβουλον...γυναικός) hints at Clytemnestra's dominance. The watchman tries to sing himself to sleep but weeps instead. This is the witness-before-catastrophe mode—he knows something is wrong in the house. By line 21, we're inside Aeschylus's world: vast forces compressing into domestic disaster."
+      },
+      {
+        id: 10,
+        title: "Antigone 332–375",
+        author: "Sophocles",
+        originalText: `πολλὰ τὰ δεινὰ κοὐδὲν ἀν-
+θρώπου δεινότερον πέλει·
+τοῦτο καὶ πολιοῦ πέραν
+πόντου χειμερίῳ νότῳ
+χωρεῖ, περιβρυχίοισιν
+περῶν ὑπ᾽ οἴδμασιν, θεῶν
+τε τὰν ὑπερτάταν, Γᾶν
+ἄφθιτον, ἀκαμάταν, ἀποτρύεται,
+ἰλλομένων ἀρότρων ἔτος εἰς ἔτος,
+ἱππείῳ γένει πολεύων.
+ 
+κουφονόων τε φῦλον ὀρνί-
+θων ἀμφιβαλὼν ἄγει
+καὶ θηρῶν ἀγρίων ἔθνη
+πόντου τ᾽ εἰναλίαν φύσιν
+σπείραισι δικτυοκλώστοις,
+περιφραδὴς ἀνήρ·
+κρατεῖ δὲ μηχαναῖς ἀγραύ-
+λου θηρὸς ὀρεσσιβάτα,
+λασιαύχενά θ᾽ ἵππον ὑπο-
+ζεύγνυται ἀμφίλοφον ζυγὸν
+οὔρειόν τ᾽ ἀκμῆτα ταῦρον.
+ 
+καὶ φθέγμα καὶ ἀνεμόεν
+φρόνημα καὶ ἀστυνόμους
+ὀργὰς ἐδιδάξατο καὶ δυσ-
+αύλων παγέτων ὑπαί-
+θρους θ᾽ ὑπερόμβρους φυγάς,
+παντοπόρος· ἄπορος ἐπ᾽ οὐδὲν ἔρχεται
+τὸ μέλλον· Ἅιδα μόνον
+φεῦξιν οὐκ ἐπάξεται·
+νόσων δ᾽ ἀμηχάνων φυγὰς
+ξυμπέφρασται.`,
+        translation: `Many are the wonders, but nothing
+is more wondrous than man.
+He crosses the gray sea
+in winter's storm,
+passing beneath
+the surging swells; and Earth,
+highest of gods, immortal and unwearied,
+he wears away as the plows turn
+year after year, working her with the race of horses.
+ 
+The light-minded tribe of birds
+he snares and leads away,
+and the races of wild beasts
+and the sea-dwelling creatures of the deep
+with woven nets' windings,
+man of clever mind;
+with his devices he masters
+the beast that beds in the wilds and roams the hills;
+he tames the shaggy-maned horse,
+putting the yoke upon its neck,
+and the unwearied mountain bull.
+ 
+And speech and wind-swift
+thought, and city-dwelling
+tempers he has taught himself, and how to flee
+the arrows of the harsh
+frost under the open sky, and the arrows
+of the pelting rain—
+all-resourceful; without resource he meets
+nothing that comes; from Death alone
+he will procure no escape;
+but from baffling diseases
+he has devised flights.`,
+        citation: "Sophocles, Antigone 332–375 (441 BCE)",
+        commentary: "The 'Ode to Man'—the most famous Greek choral lyric. δεινά means both 'wondrous' and 'terrible'; man is the most δεινόν thing. The catalog of human achievements (navigation, agriculture, hunting, animal-taming, language, thought, civilization) builds to the paradox: we're all-resourceful (παντοπόρος) yet resourceless (ἄπορος) before death. The ode's dramatic context matters—it's sung right after Antigone has defied Creon's law to bury her brother. Human ingenuity includes political order, but that order can be unjust. The chorus celebrates and warns: we can do anything except escape mortality."
+      },
+      {
+        id: 11,
+        title: "Bacchae 402–416",
+        author: "Euripides",
+        originalText: `τὰ τῶν θεῶν νόμιμ᾽, ἅ τ᾽ ἐκ μακροῦ
+χρόνου πέφυκε καὶ καθ᾽ αἰῶν᾽ ἔχει,
+οὐδεὶς αὐτὰ παραιρήσεται λόγῳ,
+οὐδ᾽ εἴ τις ἄκρας φροντίδος σοφίσμασιν
+ἐρευνᾷ. πατρίους δὲ παραδοχάς
+φήσει τις αἰσχύνειν με τιμῶντ᾽ Εὔιον,
+πολιάν γ᾽ ἔχοντα συγγενῆ χρόνῳ κόμην;
+ἐγὼ δ᾽ ἄνειμι. τὸν θεὸν γὰρ οὐχ ὁρῶ
+διωρίσθαι πρὸς ἡμέραν ἢ νύκτα χρῆναι
+χορεύειν ἢ γέροντι θέμις ἢ νέῳ,
+ἀλλ᾽ ἐκ πάντων θέλει τιμὰς ἔχειν
+κοινάς, κρατεῖσθαι δ᾽ οὐδὲν ἔς τ᾽ ὄγκον θεοῦ.`,
+        translation: `The customs of the gods, which have grown up
+from ancient time and exist for all eternity,
+no argument will overthrow them,
+not even if one searches them out
+with the subtleties of the keenest intellect.
+Will someone say I disgrace my ancestral traditions
+by honoring Bacchus, though my hair is white with age?
+I say no. For the god has made no distinction
+whether young or old should dance,
+but wishes to receive honors
+in common from all, and to be exalted
+without distinction.`,
+        citation: "Euripides, Bacchae 402–416 (405 BCE)",
+        commentary: "The chorus defends Dionysian worship against rational critique. 'The unwritten and unshakeable laws of the gods' (τὰ τῶν θεῶν νόμιμα) cannot be overthrown by argument—reason has limits. This is Euripides at his most complex: the rationalist playwright acknowledging forces beyond reason. The Bacchae dramatizes what happens when Pentheus, the rational king, tries to suppress Dionysus—he's torn apart by his own mother. The chorus speaks for the mystery tradition: some things are older and deeper than philosophy. Written at the end of Euripides' life, possibly in Macedonia. His final word on the limits of enlightenment."
+      },
+      {
+        id: 12,
+        title: "Pythian 8, opening",
+        author: "Pindar",
+        originalText: `Φιλόφρον Ἡσυχία,
+Δίκας μεγιστόπολι θύγατερ,
+βουλᾶν τε καὶ πολέμων
+ἔχοισα κλαῖδας ὑπάτας,
+Πυθίοις Ἀριστομένει
+τιμὰς δέκευ.
+ 
+σὺ γὰρ πραΰν στέλλειν ἐπίστασαι
+σὺ δ᾽ ἀνελέσθαι καίρια
+μαλθακᾷ τε καὶ ἐπὶ στερεῷ·
+ὁπότ᾽ ἄν τις ἐν φρεσὶν θήῃ
+ἀδάμαντα κότον.`,
+        translation: `Kindly Peace,
+daughter of Justice, you who make cities great,
+who hold the supreme keys
+of counsels and of wars,
+receive this Pythian honor for Aristomenes.
+ 
+For you know how to bestow and how to receive
+gentleness at the right time,
+with soft touch and on firm foundation.
+But whenever someone harbors in his heart
+unyielding wrath...`,
+        citation: "Pindar, Pythian 8, opening lines (c. 446 BCE)",
+        commentary: "An ode for a wrestler's Pythian victory, but it opens not with athletic glory but with a hymn to Peace (Ἡσυχία). Peace is 'daughter of Justice' and holds the keys to both counsel and war—civilization depends on her. The fragment breaks off mid-thought ('but whenever someone harbors wrath...'), leaving the threat implicit. Pindar's victory odes are never simply praise—they're meditations on mortality, violence, and the fragility of human achievement. The choral lyric form (dactylo-epitrite meter) is famously complex; Pindar's syntax sprawls across strophes. Even a fragment reminds us: glory is temporary, peace is precious."
+      },
+      {
+        id: 13,
+        title: "Heauton Timorumenos 77",
+        author: "Terence",
+        originalText: `Homo sum, humani nihil a me alienum puto.`,
+        translation: `I am human; I consider nothing human foreign to me.`,
+        citation: "Terence, Heauton Timorumenos 77 (163 BCE)",
+        commentary: "One line—the most famous from Roman comedy. Chremes, a busybody neighbor, uses it to justify meddling in others' affairs. The irony: he's rationalizing nosiness. But the line escaped its context and became a humanist motto. 'Nothing human is foreign to me'—empathy, curiosity, solidarity with all human experience. Renaissance scholars loved it. Montaigne, Voltaire, Marx all quote it. Terence (born enslaved in North Africa, freed in Rome) wrote in elegant Latin for Roman aristocrats; this line became his legacy. Comedy as accidental philosophy. The full play title: 'The Self-Tormentor.'"
+      },
+      {
+        id: 14,
+        title: "Aeneid I.1–11",
+        author: "Virgil",
+        originalText: `Arma virumque cano, Troiae qui primus ab oris
+Italiam fato profugus Laviniaque venit
+litora, multum ille et terris iactatus et alto
+vi superum, saevae memorem Iunonis ob iram,
+multa quoque et bello passus, dum conderet urbem
+inferretque deos Latio; genus unde Latinum
+Albanique patres atque altae moenia Romae.
+Musa, mihi causas memora, quo numine laeso
+quidve dolens regina deum tot volvere casus
+insignem pietate virum, tot adire labores
+impulerit. Tantaene animis caelestibus irae?`,
+        translation: `I sing of arms and the man, who first from the shores of Troy,
+exiled by fate, came to Italy and Lavinian
+shores—much buffeted on land and sea
+by the violence of the gods, because of cruel Juno's unforgetting wrath,
+and much enduring in war too, until he could found a city
+and bring his gods to Latium; from which came the Latin race,
+the Alban fathers, and the walls of lofty Rome.
+Muse, tell me the causes, by what divine will injured,
+or grieving at what, did the queen of gods compel a man
+distinguished for piety to endure so many misfortunes,
+to face so many labors. Are heavenly spirits capable of such great anger?`,
+        citation: "Virgil, Aeneid I.1–11 (29–19 BCE)",
+        commentary: "The opening sets the entire epic's architecture. 'Arma virumque'—arms and the man, war and character, public and private. Aeneas is 'exiled by fate' (fato profugus), 'buffeted' (iactatus), 'enduring' (passus)—the vocabulary is passive, suffering. He's not Achilles choosing glory; he's a refugee building Rome under compulsion. The question to the Muse is devastating: why does Juno persecute a man 'distinguished for piety' (insignem pietate)? 'Tantaene animis caelestibus irae?'—Can the gods really be this angry? The Aeneid begins by questioning divine justice. Twelve books unpack this opening."
+      },
+      {
+        id: 16,
+        title: "Aeneid VI.126–148",
+        author: "Virgil",
+        originalText: `"Uno avulso non deficit alter
+aureus, et simili frondescit virga metallo.
+Ergo alte vestiga oculis et rite repertum
+carpe manu; namque ipse volens facilisque sequetur,
+si te fata vocant; aliter non viribus ullis
+vincere nec duro poteris convellere ferro."
+ 
+Talibus ex adyto dictis Cumaea Sibylla
+horrendas canit ambages antroque remugit,
+obscuris vera involvens; ea frena furenti
+concutit et stimulos sub pectore vertit Apollo.
+Ut primum cessit furor et rabida ora quierunt,
+incipit Aeneas heros: "Non ulla laborum,
+o virgo, nova mi facies inopinave surgit;
+omnia praecepi atque animo mecum ante peregi.
+Unum oro: quando hic inferni ianua regis
+dicitur et tenebrosa palus Acheronte refuso,
+ire ad conspectum cari genitoris et ora
+contingat; doceas iter et sacra ostia pandas.
+Illum ego per flammas et mille sequentia tela
+eripui his umeris medioque ex hoste recepi;
+ille meum comitatus iter maria omnia mecum
+atque omnis pelagique minas caelique ferebat,
+invalidus, viris ultra sortemque senectae."`,
+        translation: `"When one is torn away, another golden one
+does not fail to grow, and the branch burgeons with similar metal.
+Therefore search high with your eyes, and when duly found,
+pluck it with your hand; for of its own will it will follow easily,
+if the fates call you; otherwise you will not be able to overcome it
+by any strength or sever it with hard iron."
+ 
+With such words from her shrine the Cumaean Sibyl
+sings dread riddles and bellows in her cave,
+wrapping truth in obscurity; Apollo shakes the reins
+on her raving and turns the goad beneath her breast.
+As soon as the frenzy ceased and her raging mouth grew quiet,
+the hero Aeneas begins: "No aspect of hardship,
+O maiden, appears new or unexpected to me;
+I have foreseen all and in my mind already endured them.
+One thing I pray: since here is said to be the gate of the infernal king
+and the dark marsh where Acheron overflows,
+may it be granted to go to the sight and face of my dear father;
+teach me the way and open the sacred doors.
+I bore him through flames and a thousand following weapons
+on these shoulders and rescued him from the midst of the enemy;
+he, accompanying my journey, endured with me all seas
+and all threats of ocean and sky,
+weak, beyond the strength and lot of old age."`,
+        citation: "Virgil, Aeneid VI.126–148 (29–19 BCE)",
+        commentary: "The Sibyl instructs Aeneas to find the golden bough—the passport to the underworld. The bough grows back when plucked ('one torn away, another grows')—an image of regeneration. But it only comes to those the fates call; otherwise no force can break it. Aeneas must descend to see his father Anchises and learn Rome's destiny. His response is remarkable: 'no hardship appears new to me; I have foreseen and endured all.' This is the katabatic hero—one who goes down to return with knowledge. The golden bough became Frazer's title and a symbol for comparative mythology. Here it's a test: are you chosen?"
+      },
+      {
+        id: 17,
+        title: "Odes I.5",
+        author: "Horace",
+        originalText: `Quis multa gracilis te puer in rosa
+perfusus liquidis urget odoribus
+    grato, Pyrrha, sub antro?
+        Cui flavam religas comam,
+ 
+simplex munditiis? Heu quotiens fidem
+mutatosque deos flebit et aspera
+    nigris aequora ventis
+        emirabitur insolens,
+ 
+qui nunc te fruitur credulus aurea,
+qui semper vacuam, semper amabilem
+    sperat, nescius aurae
+        fallacis! Miseri, quibus
+ 
+intemptata nites. Me tabula sacer
+votiva paries indicat uvida
+    suspendisse potenti
+        vestimenta maris deo.`,
+        translation: `What slender boy, drenched in liquid perfumes,
+urges you among many a rose,
+    Pyrrha, in the pleasant grotto?
+        For whom do you bind back your golden hair,
+ 
+simple in your elegance? Alas, how often will he weep
+for broken faith and changed gods, and wonder
+    at seas rough with black winds,
+        unused to such things,
+ 
+who now enjoys you, credulous, thinking you golden,
+who hopes you always free, always lovable,
+    ignorant of the deceptive
+        breeze! Wretched are those
+ 
+for whom you shine untried. As for me, the sacred wall
+with its votive tablet shows I have hung up
+    my dripping garments
+        to the powerful god of the sea.`,
+        citation: "Horace, Odes I.5 (23 BCE)",
+        commentary: "The Pyrrha ode—erotic retrospect. The speaker warns the current lover: you think she's golden, constant, but you'll learn. The metaphor shifts from perfumed grotto to shipwreck—love as storm at sea. The final image is brilliant: the speaker has escaped and hung up his wet clothes as a votive offering to Neptune, like a sailor who barely survived. The tone is amused, detached, slightly superior—classic Horatian irony. 'Simplex munditiis' (simple in elegance) became proverbial. The Alcaic stanza (Horace's favorite meter) controls the emotional temperature—passion filtered through formal restraint."
+      },
+      {
+        id: 18,
+        title: "Odes I.11",
+        author: "Horace",
+        originalText: `Tu ne quaesieris, scire nefas, quem mihi, quem tibi
+finem di dederint, Leuconoe, nec Babylonios
+temptaris numeros. Ut melius quicquid erit pati!
+Seu pluris hiemes seu tribuit Iuppiter ultimam,
+quae nunc oppositis debilitat pumicibus mare
+Tyrrhenum: sapias, vina liques, et spatio brevi
+spem longam reseces. Dum loquimur, fugerit invida
+aetas: carpe diem, quam minimum credula postero.`,
+        translation: `Do not ask—it is forbidden to know—what end
+the gods have given to me or to you, Leuconoe, nor consult
+Babylonian horoscopes. How much better to endure whatever comes!
+Whether Jupiter has granted many more winters or whether this is the last,
+which now wears down the Tyrrhenian sea
+on the opposing cliffs: be wise, strain the wine, and cut back
+long hope to short space. Even while we speak, envious
+time has fled: seize the day, trusting as little as possible in tomorrow.`,
+        citation: "Horace, Odes I.11 (23 BCE)",
+        commentary: "'Carpe diem'—seize the day. Two words that became a cultural slogan, often misunderstood as hedonism. Horace's actual argument: don't consult astrologers, don't try to know the future, accept what comes. The image of winter waves wearing down cliffs is memento mori—time erodes everything. 'Be wise, strain the wine, cut back long hope to short space' (sapias, vina liques, spem longam reseces)—this is Epicurean ethics. Not 'party because tomorrow we die,' but 'live fully now because the future is unknowable.' 'Dum loquimur, fugerit aetas'—even while we speak, time has fled. Carpe diem means: be present."
+      },
+      {
+        id: 19,
+        title: "Metamorphoses I.452–567",
+        author: "Ovid",
+        originalText: `Primus amor Phoebi Daphne Peneia, quem non
+fors ignara dedit, sed saeva Cupidinis ira.
+Delius hunc nuper, victa serpente superbus,
+viderat adducto flectentem cornua nervo
+'quid' que 'tibi, lascive puer, cum fortibus armis?'
+dixerat; 'ista decent umeros gestamina nostros,
+qui dare certa ferae, dare vulnera possumus hosti,
+qui modo pestifero tot iugera ventre prementem
+stravimus innumeris tumidum Pythona sagittis.
+Tu face nescio quos esto contentus amores
+inritare tua, nec laudes adsere nostras.'
+Filius huic Veneris 'figat tuus omnia, Phoebe,
+te meus arcus' ait; 'quantoque animalia cedunt
+cuncta deo, tanto minor est tua gloria nostra.'
+Dixit et eliso percussis aere pennis
+impiger umbrosa Parnasi constitit arce
+eque sagittifera prompsit duo tela pharetra
+diversorum operum: fugat hoc, facit illud amorem;
+quod facit, auratum est et cuspide fulget acuta,
+quod fugat, obtusum est et habet sub harundine plumbum.
+Hoc deus in nympha Peneide fixit, at illo
+laesit Apollineas traiecta per ossa medullas.
+ 
+[Continue for full passage...]`,
+        translation: `Apollo's first love was Daphne, daughter of Peneus—not given by
+ignorant chance, but by Cupid's cruel anger.
+The Delian god, proud from his recent conquest of the serpent,
+had seen him bending his bow with the string drawn back
+and said, 'What have you to do, wanton boy, with brave arms?
+Such gear befits our shoulders,
+who can give sure wounds to beast and enemy,
+who just now laid low swollen Python with countless arrows,
+pressing down so many acres with his pestilent belly.
+You should be content to provoke I know not what loves
+with your torch, and not lay claim to our praises.'
+Venus's son replied: 'Your bow may pierce all things, Phoebus,
+but mine will pierce you; and by as much as all animals
+yield to a god, by so much is your glory less than mine.'
+He spoke and, striking the air with whirring wings,
+swiftly alighted on shady Parnassus's citadel,
+and from his quiver drew two arrows
+of different effect: one puts love to flight, the other causes it.
+That which causes love is golden and gleams with sharp point;
+that which puts it to flight is blunt and has lead beneath its reed.
+This dart the god fixed in the Peneian nymph, but with the other
+he wounded Apollo, piercing through his bones to the marrow.
+ 
+[Full story: Apollo pursues, Daphne flees, transforms into laurel tree]`,
+        citation: "Ovid, Metamorphoses I.452–567 (8 CE)",
+        commentary: "Ovid's first metamorphosis after the creation—Apollo's pursuit of Daphne. Apollo mocks Cupid; Cupid shoots him with the golden arrow (causing love) and Daphne with the lead arrow (causing flight). The chase is both erotic and violent: Apollo is a god, Daphne is prey. She prays to her father, the river Peneus, who transforms her into a laurel tree. Apollo can't possess her, so he makes the laurel his sacred tree—poets' crowns will be laurel. The story is about the cost of refusal, the violence of desire, and transformation as escape. Ovid's narrative speed and psychological detail revolutionized mythological poetry. This is the Metamorphoses' method: familiar myths retold with irony, sympathy, horror."
+      },
+      {
+        id: 11,
+        title: "Catullus 85",
+        author: "Catullus",
+        originalText: `Odi et amo. Quare id faciam fortasse requiris.
+Nescio, sed fieri sentio et excrucior.`,
+        translation: `I hate and I love. Perhaps you ask why I do this.
+I don't know, but I feel it happening and I am tortured.`,
+        citation: "Catullus 85 (c. 1st century BCE)",
+        commentary: "Two lines. Fourteen Latin words. The purest distillation of emotional paradox in Western literature. 'Odi et amo' — three syllables that contain the entire Lesbia cycle. The second line's structure mirrors the first's logic: question, uncertainty, sensation, suffering. Catullus can't explain it, only report it. The poem's compression is its force — no elaboration, no metaphor, just the raw data of incompatible feelings occupying the same heart."
+      },
+      {
+        id: 12,
+        title: "Catullus 101",
+        author: "Catullus",
+        originalText: `Multas per gentes et multa per aequora vectus
+advenio has miseras, frater, ad inferias,
+ut te postremo donarem munere mortis
+et mutam nequiquam alloquerer cinerem,
+quandoquidem fortuna mihi tete abstulit ipsum,
+heu miser indigne frater adempte mihi.
+Nunc tamen interea haec, prisco quae more parentum
+tradita sunt tristi munere ad inferias,
+accipe fraterno multum manantia fletu,
+atque in perpetuum, frater, ave atque vale.`,
+        translation: `Carried across many nations and many seas,
+I come, brother, to these wretched rites,
+so that I might give you the last gift of death
+and speak in vain to your silent ash,
+since fortune has taken you yourself from me—
+alas, poor brother, unjustly taken from me.
+But now, in the meantime, accept these gifts
+which by ancient custom of our fathers
+are handed over as a sad offering to the dead,
+soaked with a brother's tears,
+and forever, brother, hail and farewell.`,
+        citation: "Catullus 101 (c. 1st century BCE)",
+        commentary: "Catullus traveled from Rome to the Troad to perform funeral rites at his brother's tomb. The poem is the ritual itself, transformed into verse. 'Mutam...cinerem' — silent ash, the unbridgeable gap between speech and death. The final line 'ave atque vale' (hail and farewell) became the Roman formula for addressing the dead, and here it carries the full weight of permanent separation. Compare this to the Lesbia poems: same poet, radically different register. Grief makes Catullus formal, tender, restrained."
+      },
+      {
+        id: 15,
+        title: "Aeneid I.198–209",
+        author: "Virgil",
+        originalText: `'O socii—neque enim ignari sumus ante malorum—
+O passi graviora, dabit deus his quoque finem.
+Vos et Scyllaeam rabiem penitusque sonantis
+accestis scopulos, vos et Cyclopia saxa
+experti: revocate animos maestumque timorem
+mittite; forsan et haec olim meminisse iuvabit.
+Per varios casus, per tot discrimina rerum
+tendimus in Latium, sedes ubi fata quietas
+ostendunt; illic fas regna resurgere Troiae.
+Durate, et vosmet rebus servate secundis.'
+Talia voce refert curisque ingentibus aeger
+spem vultu simulat, premit altum corde dolorem.`,
+        translation: `'O comrades—for we are not ignorant of earlier evils—
+O you who have suffered worse things, god will grant an end to these too.
+You have approached the Scyllan rage and the deep-sounding
+rocks, you have experienced the Cyclops' crags:
+recall your courage and let go of sad fear;
+perhaps one day it will help to remember even these things.
+Through various misfortunes, through so many crises of circumstance
+we press on to Latium, where the fates reveal
+a peaceful home; there it is right for Troy's kingdom to rise again.
+Endure, and preserve yourselves for better times.'
+Such things he declares with his voice, and sick with huge cares
+he feigns hope on his face, suppressing deep grief in his heart.`,
+        citation: "Virgil, Aeneid I.198–209 (29–19 BCE)",
+        commentary: "Aeneas rallies his men after shipwreck, offering the consolation of retrospect: 'forsan et haec olim meminisse iuvabit'—perhaps one day it will help to remember even these things. But the final couplet undercuts the public speech: Aeneas is performing optimism while privately crushed. This is Virgil's fundamental insight—the cost of imperium, the gap between what leaders must say and what they feel. The Aeneid is built on this split."
+      }
+    ];
+ 
+    let currentIndex = 0;
+    let isFlipped = false;
+    let touchStartX = 0;
+    let touchEndX = 0;
+ 
+    // Load saved statuses from localStorage
+    function loadStatuses() {
+      const saved = localStorage.getItem('greekLatinPoemStatuses');
+      if (saved) {
+        const statuses = JSON.parse(saved);
+        poems.forEach(poem => {
+          if (statuses[poem.id]) {
+            poem.status = statuses[poem.id];
+          }
+        });
+      }
+    }
+ 
+    // Save statuses to localStorage
+    function saveStatuses() {
+      const statuses = {};
+      poems.forEach(poem => {
+        statuses[poem.id] = poem.status || 'to_memorize';
+      });
+      localStorage.setItem('greekLatinPoemStatuses', JSON.stringify(statuses));
+    }
+ 
+    // Initialize statuses
+    poems.forEach(poem => {
+      if (!poem.status) {
+        poem.status = 'to_memorize';
+      }
+    });
+ 
+    loadStatuses();
+ 
+    function displayPoem() {
+      const poem = poems[currentIndex];
+      const card = document.getElementById('card');
+      
+      document.getElementById('original-text').textContent = poem.originalText;
+      document.getElementById('translation').textContent = poem.translation;
+      document.getElementById('citation').textContent = poem.citation;
+      document.getElementById('commentary').textContent = poem.commentary;
+      
+      updateStatusBadge();
+      updateProgress();
+      updatePoemList();
+      
+      card.classList.remove('flipped');
+      isFlipped = false;
+    }
+ 
+    function updateStatusBadge() {
+      const poem = poems[currentIndex];
+      const status = poem.status || 'to_memorize';
+      const badgeFront = document.getElementById('status-badge');
+      const badgeBack = document.getElementById('status-badge-back');
+      
+      const statusTexts = {
+        'to_memorize': 'To Memorize',
+        'needs_review': 'Needs Review',
+        'memorized': 'Memorized'
+      };
+      
+      const statusClasses = {
+        'to_memorize': 'status-to-memorize',
+        'needs_review': 'status-needs-review',
+        'memorized': 'status-memorized'
+      };
+      
+      badgeFront.textContent = statusTexts[status];
+      badgeFront.className = 'status-badge ' + statusClasses[status];
+      
+      badgeBack.textContent = statusTexts[status];
+      badgeBack.className = 'status-badge ' + statusClasses[status];
+    }
+ 
+    function updateProgress() {
+      const total = poems.length;
+      const memorized = poems.filter(p => p.status === 'memorized').length;
+      const needsReview = poems.filter(p => p.status === 'needs_review').length;
+      const toMemorize = poems.filter(p => p.status === 'to_memorize').length;
+      
+      document.getElementById('progress').innerHTML = `
+        <strong>Progress:</strong> ${memorized} Memorized • ${needsReview} Needs Review • ${toMemorize} To Memorize
+      `;
+    }
+ 
+    function updatePoemList() {
+      const listContainer = document.getElementById('poem-list');
+      listContainer.innerHTML = '';
+      
+      poems.forEach((poem, index) => {
+        const item = document.createElement('div');
+        item.className = 'poem-item' + (index === currentIndex ? ' current' : '');
+        item.onclick = () => {
+          currentIndex = index;
+          displayPoem();
+          toggleSidebar();
+        };
+        
+        item.innerHTML = `
+          <div class="poem-title">${poem.title}</div>
+          <div class="poem-author">${poem.author}</div>
+        `;
+        
+        listContainer.appendChild(item);
+      });
+    }
+ 
+    function flipCard() {
+      const card = document.getElementById('card');
+      card.classList.toggle('flipped');
+      isFlipped = !isFlipped;
+    }
+ 
+    function nextPoem() {
+      currentIndex = (currentIndex + 1) % poems.length;
+      displayPoem();
+    }
+ 
+    function previousPoem() {
+      currentIndex = (currentIndex - 1 + poems.length) % poems.length;
+      displayPoem();
+    }
+ 
+    function updateStatus(status) {
+      poems[currentIndex].status = status;
+      updateStatusBadge();
+      updateProgress();
+      updatePoemList();
+      saveStatuses();
+    }
+ 
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+ 
+    // Touch/swipe handlers
+    const card = document.getElementById('card');
+    
+    card.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    
+    card.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+    
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+      
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          // Swiped left - next poem
+          nextPoem();
+        } else {
+          // Swiped right - previous poem
+          previousPoem();
+        }
+      }
+    }
+ 
+    // Initialize
+    displayPoem();
+  </script>
+</body>
+</html>
